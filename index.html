@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenil Dobaria — Developer</title>
+<meta name="description" content="Jenil Dobaria — CS undergrad at SVNIT building backend services, developer tools and small utilities. Projects, certificates, stack and gamertags.">
+<meta name="theme-color" content="#edeff3">
+<meta property="og:title" content="Jenil Dobaria — Developer">
+<meta property="og:description" content="Backend services, developer tools and small utilities. CS undergrad at SVNIT.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨️</text></svg>">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W4LMZWTB"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<style>
+:root{--paper:#edeff3;--card:#fff;--ink:#11141b;--soft:#505869;--line:#cdd2dc;--blue:#2b47e0;--night:#10131c;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 'Schibsted Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html.lenis{height:auto}.lenis-smooth{scroll-behavior:auto!important}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+svg.lucide{width:1.05em;height:1.05em;flex:none}ul,ol{list-style:none}
+.hidden{display:none!important}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+[id]{scroll-margin-top:4.5rem}
+.skip{position:fixed;left:.5rem;top:-4rem;z-index:80;background:var(--ink);color:#fff;padding:.5rem .8rem}.skip:focus{top:.5rem}
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--blue);z-index:60}
+header{position:fixed;inset:0 0 auto;z-index:40;background:rgba(237,239,243,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4rem}
+.brand{font-weight:700;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:1.4rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:.92rem}
+nav a{text-decoration:none;color:var(--soft);padding:.2rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}nav a[aria-current="true"]{color:var(--ink);border-color:var(--blue)}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:6rem 0 3rem}
+#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;width:100%}
+h1{font-size:clamp(3.6rem,13vw,11rem);font-weight:800;line-height:.92;letter-spacing:-.055em;margin-bottom:2rem}
+.intro{font-size:clamp(1.1rem,2vw,1.4rem);max-width:34rem;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-weight:500;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:2.5rem;font-size:.92rem}
+.links a{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;color:var(--soft)}.links a:hover{color:var(--blue)}
+
+section{padding:6rem 0}
+h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;line-height:1.05;letter-spacing:-.035em}
+.sub{color:var(--soft);margin:.8rem 0 2.5rem;max-width:38rem}
+.statement{font-size:clamp(1.8rem,4.2vw,3.4rem);line-height:1.25;letter-spacing:-.025em;font-weight:500;max-width:56rem}
+.now{margin-top:3rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.now li{border-top:1px solid var(--ink);padding-top:1rem;color:var(--soft)}
+
+.band{overflow:hidden;background:var(--night);color:#fff;padding:2rem 0;white-space:nowrap}
+.band div{display:inline-block;font-size:clamp(2rem,6vw,4.5rem);font-weight:700;letter-spacing:-.03em;will-change:transform}
+.band div+div{color:#7d8cf0}
+.band span{margin-right:2.5rem}
+
+.search{width:100%;max-width:30rem;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.75rem 1.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 2.5rem}
+.chips button{border:1px solid var(--line);border-radius:99px;padding:.3rem 1rem}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.project{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2.5rem;margin-bottom:2rem;transform-origin:50% 0;box-shadow:0 -12px 40px rgba(17,20,27,.07)}
+.project h3{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1;letter-spacing:-.035em;overflow-wrap:anywhere}
+.label{display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.label small{display:block;color:var(--soft);font-size:.9rem;margin-top:.5rem}
+.body img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:1rem}
+.body p{color:var(--soft)}.body ul{margin:1rem 0}
+.body li{border-bottom:1px solid var(--line);padding:.35rem 0;font-size:.95rem}
+.pills{display:flex;flex-wrap:wrap;gap:.4rem}.pills span{font:400 .75rem var(--mono);border:1px solid var(--line);border-radius:6px;padding:.15rem .55rem}
+.plinks{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+@media (min-width:761px) and (min-height:760px){
+  .project{position:sticky;top:calc(5.5rem + var(--i) * 1rem);min-height:27rem}
+}
+h3.mid{font-size:1.6rem;margin:4rem 0 .3rem}
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.repo{display:flex;flex-direction:column;justify-content:space-between;gap:.8rem;padding:1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;min-height:8rem}
+.repo:hover{border-color:var(--blue)}
+.repo p{color:var(--soft);font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
+.meta{font:400 .74rem var(--mono);color:var(--soft)}
+.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.35rem}
+.empty{color:var(--soft);grid-column:1/-1;padding:.5rem 0}.more{margin-top:1.2rem;text-decoration:underline}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.info{border-top:1px solid var(--line);padding-top:1.4rem}
+.info>svg{width:1.6rem;height:1.6rem;color:var(--blue);margin-bottom:1rem}
+.info p{color:var(--soft);font-size:.95rem}.info a{display:inline-block;margin-top:.6rem;color:var(--blue)}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.cert{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:.7rem;min-height:14rem}
+.cert:hover{border-color:var(--blue)}
+.cert b{font-size:1.25rem;line-height:1.25}.cert p{color:var(--soft);font-size:.92rem;flex:1}
+.cert .meta{display:flex;justify-content:space-between;gap:.5rem}
+.skill{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:1.6rem 0;border-top:1px solid var(--line);align-items:baseline}
+.keys{display:flex;flex-wrap:wrap;gap:.4rem 2rem;font-size:clamp(1.3rem,2.6vw,2rem);font-weight:500;letter-spacing:-.02em}
+
+.timeline{position:relative;padding-left:2rem;margin-bottom:5rem}
+.rail{position:absolute;left:0;top:.5rem;bottom:.5rem;width:2px;background:var(--blue);transform-origin:top}
+.timeline li{padding-bottom:2.5rem}.timeline b{font-size:1.3rem;line-height:1.3;display:block}.timeline p{color:var(--soft)}
+
+.gamers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gamer{display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem;text-align:left;text-decoration:none;padding:1.6rem 1rem;transition:background .2s,color .2s}
+.gamer:hover{background:var(--ink);color:#fff}
+.gamer>svg{width:1.4rem;height:1.4rem}.gamer>svg:last-child{width:1rem;height:1rem;opacity:.6}
+.gamer b{display:block;font-size:1.25rem;overflow-wrap:anywhere}.gamer small{opacity:.7}
+
+.contact{background:var(--night);color:#fff;padding:9rem 0 7rem}
+.contact h2{font-size:clamp(2.8rem,9vw,7.5rem);line-height:.98;letter-spacing:-.05em}
+.contact p{color:#b7bdd0;margin-top:1.5rem;max-width:32rem}
+.contact .btn{border-color:#fff}.contact .btn:hover{background:#fff;color:var(--ink)}
+.contact .btn.solid{border-color:var(--blue)}
+footer{background:var(--night);color:#b7bdd0;border-top:1px solid #2a3042;padding:2rem 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.4rem}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(16,19,28,.8);display:flex;align-items:center;justify-content:center;padding:1rem}
+.dialog{background:var(--card);border-radius:16px;width:100%;max-width:36rem;max-height:90vh;overflow:auto;padding:1.4rem}
+.dialog .frame{aspect-ratio:16/9;background:var(--paper);border-radius:10px;display:grid;place-items:center;margin:.8rem 0;overflow:hidden}
+.dialog .frame img{width:100%;height:100%;object-fit:contain;min-height:0}
+#toast{position:fixed;left:50%;bottom:1.5rem;translate:-50% 200%;opacity:0;z-index:70;background:var(--ink);color:#fff;padding:.65rem 1.2rem;border-radius:99px;pointer-events:none;transition:.2s;max-width:90vw}
+#toast.show{translate:-50% 0;opacity:1}
+@media (max-width:760px){
+  header .brand{display:none}
+  .now,.three,.certs,.repos,.project,.skill{grid-template-columns:1fr}
+  .gamers{grid-template-columns:1fr}
+  .project{padding:1.5rem;gap:1.5rem}.gamer{flex-direction:row;align-items:center}.gamer span{flex:1}
+  section{padding:4rem 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+<header><div class="wrap">
+  <a class="brand" href="#top">jenil dobaria</a>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a><a href="#certificates">Certs</a><a href="#stack">Stack</a><a href="#about">About</a><a href="#play">Gaming</a><a href="#contact">Contact</a>
+    <a href="https://github.com/djenil/djenil.github.io" target="_blank" rel="noopener noreferrer" title="View this site's source">Source</a>
+  </nav>
+</div></header>
+
+<main id="main">
+  <div id="top" class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Jenil<br>Dobaria</h1>
+      <p class="intro">CS undergrad at SVNIT, class of '30. I tinker with backend services and developer tools, and script a fix for whatever bugs annoy me enough.</p>
+      <div class="actions">
+        <a class="btn solid" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="links" id="links"></div>
+    </div>
+  </div>
+
+  <section><div class="wrap">
+    <p class="statement">I like small software that does one job properly: backend services, developer tools, and the scripts that save you from doing something twice.</p>
+    <ul class="now" id="now-list" aria-label="Right now"></ul>
+  </div></section>
+
+  <div class="band" aria-hidden="true">
+    <div><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Python</span><span>JavaScript</span><span>Node.js</span><span>Express</span></div><br>
+    <div><span>Electron apps</span><span>Discord bots</span><span>npm packages</span><span>Electron apps</span><span>Discord bots</span></div>
+  </div>
+
+  <section id="projects"><div class="wrap">
+    <h2>Selected projects</h2>
+    <p class="sub">Stuff I've built or hacked on.</p>
+    <input id="search" class="search" type="search" placeholder="Search projects and repos (press /)" aria-label="Search projects and repos" autocomplete="off">
+    <div id="filters" class="chips" role="group" aria-label="Filter projects"></div>
+    <p id="no-results" class="empty hidden">No projects match. Try another word or pick "All".</p>
+    <div id="projects-list"></div>
+    <h3 class="mid">More on GitHub</h3>
+    <p class="sub">I work across two accounts: <a href="https://github.com/AgentHackerYT" target="_blank" rel="noopener noreferrer">AgentHackerYT</a>, where most of my repos live, and <a href="https://github.com/djenil" target="_blank" rel="noopener noreferrer">djenil</a>, my newer and more professional one. <span id="gh-meta"></span></p>
+    <div id="repos" class="repos"></div>
+    <button id="gh-more" class="more hidden">Show more repos</button>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <h2>Things I keep building</h2>
+    <div style="height:2.5rem"></div>
+    <div class="three" id="experience-list"></div>
+  </div></section>
+
+  <section id="certificates"><div class="wrap">
+    <h2>Certificates</h2>
+    <p class="sub">Open one to see the certificate.</p>
+    <div class="certs" id="certs"></div>
+  </div></section>
+
+  <section id="stack"><div class="wrap">
+    <h2>Tools and languages</h2>
+    <div style="height:2.5rem"></div>
+    <div id="skills"></div>
+  </div></section>
+
+  <section id="about"><div class="wrap">
+    <h2>Background</h2>
+    <div style="height:2.5rem"></div>
+    <div style="position:relative"><div class="rail" aria-hidden="true"></div><ol class="timeline" id="timeline"></ol></div>
+    <h3 class="mid" style="margin:0 0 1.5rem">Off the keyboard</h3>
+    <div class="three" id="interests"></div>
+  </div></section>
+
+  <section id="play"><div class="wrap">
+    <h2>Find me in game</h2>
+    <p class="sub">Steam and Social Club open my profile. Epic and Discord copy my handle.</p>
+    <div class="gamers" id="gaming"></div>
+  </div></section>
+
+  <section id="contact" class="contact"><div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>I'm open to internships, collabs and hackathon teams. Email is the fastest way to reach me.</p>
+    <div class="actions">
+      <a class="btn solid" id="mailto"><i data-lucide="mail"></i>Send email</a>
+      <button class="btn" id="copy-email"><i data-lucide="copy"></i>Copy email</button>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <span>Jenil Dobaria</span>
+  <a href="https://github.com/djenil">github.com/djenil</a>
+  <a href="https://github.com/djenil/djenil.github.io" target="_blank" rel="noopener noreferrer">View source</a>
+  <a href="#top">Back to top</a>
+</div></footer>
+
+<div id="cert-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="dialog" data-lenis-prevent>
+    <div class="row"><span class="meta" id="m-meta"></span><button data-close aria-label="Close">✕</button></div>
+    <div class="frame"><img id="m-img" alt=""><p id="m-fallback" class="meta hidden">Certificate image not found.</p></div>
+    <h3 id="m-title"></h3>
+    <p id="m-desc"></p>
+    <div class="row" style="margin-top:1rem">
+      <a id="m-link" target="_blank" rel="noopener noreferrer">View proof</a>
+      <span><button id="m-prev">Previous</button> <span class="meta" id="m-count"></span> <button id="m-next">Next</button></span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ==========================================
+// PORTFOLIO DATA — edit this, the page follows
+// ==========================================
+    const PORTFOLIO_DATA = {
+      email: "dobariajenil@gmail.com",
+
+      // Gaming profiles. Give each a url (opens the profile) or leave url as null (click copies the handle).
+      gaming: [
+        { platform: "Steam",       handle: "agenthacker",   url: "https://steamcommunity.com/id/agenthacker/", color: "#7cc4ff", icon: "gamepad-2" },
+        { platform: "Social Club", handle: "AgentHackerYT", url: "https://socialclub.rockstargames.com/member/AgentHackerYT", color: "#ffc93c", icon: "star" },
+        { platform: "Epic Games",  handle: "NaughtyAgent",  url: null, color: "#f4efff", icon: "swords" },
+        { platform: "Discord",     handle: "agenthacker",  url: null, color: "#a9a4ff", icon: "message-circle" }
+      ],
+
+      now: [
+        "Building backend services, developer tools and small utilities",
+        "First year of B.Tech CSE at SVNIT, Surat",
+        "Looking for hackathons and teams to build with"
+      ],
+
+      links: [
+        { label: "djenil",        icon: "github",    url: "https://github.com/djenil" },
+        { label: "AgentHackerYT", icon: "github",    url: "https://github.com/AgentHackerYT" },
+        { label: "LinkedIn",      icon: "linkedin",  url: "https://www.linkedin.com/in/jenil-dobaria-076529309/" },
+        { label: "NPM",           icon: "package",   url: "https://npmjs.org/~jenil-dev" },
+        { label: "Instagram",     icon: "instagram", url: "https://www.instagram.com/jxnil.fr/" },
+        { label: "Letterboxd",    icon: "film",      url: "https://boxd.it/d9zJr" },
+        { label: "Site source",   icon: "code-xml",  url: "https://github.com/djenil/djenil.github.io" }
+      ],
+
+      experience: [
+        { icon: "monitor",  title: "Electron apps",   text: "Cross-platform desktop apps with web tech. Comfortable with the basics: windows, IPC and packaging." },
+        { icon: "bot",      title: "Discord bots",    text: "Bots for servers: commands, events and the small automations that save people clicks." },
+        { icon: "package",  title: "npm packages",    text: "Building and packaging small, focused Node.js modules for npm.", link: "https://npmjs.org/~jenil-dev", linkLabel: "my npm profile" }
+      ],
+
+      interests: [
+        { icon: "film",  title: "Movies", text: "I watch a lot and log it all on Letterboxd.", link: "https://boxd.it/d9zJr", linkLabel: "see my diary" },
+        { icon: "camera", title: "Photography", text: "Casual, not professional, but good enough that friends compliment the shots. Mostly light, skies and places I pass through.", link: "https://www.instagram.com/jxnil.fr/", linkLabel: "on Instagram" },
+        { icon: "globe", title: "Random web surfing", text: "Rabbit holes, obscure sites and odd corners of the internet. Good for finding weird tools worth rebuilding." }
+      ],
+
+      // GitHub accounts whose public repos fill the "More on GitHub" list.
+      // Repos already featured below (matched by repo URL) are skipped, and forks are hidden.
+      githubUsers: ["AgentHackerYT", "djenil"],
+      // Repo names to hide from that list, e.g. ["test", "dotfiles"]
+      githubHide: [],
+
+      // TO ADD A PROJECT, copy a block below and fill it in:
+      //   title, note, description, highlights[], tags[], category,
+      //   githubUrl, liveUrl (or null), statusBadge,
+      //   image: "./img/name.png"   <- optional screenshot, 16:9 works best
+      projects: [
+        {
+          title: "EnvHub",
+          note: "Uncharted Hackathon (MongoDB & n8n)",
+          description: "Weekend prototype for the Uncharted Hackathon: an environment variable manager with a small Node.js client. It didn't make the winning selection, but it solved what we set out to build: zero-leak local config injection and team-scoped secrets without local .env copies.",
+          highlights: [
+            "Express + MongoDB backend with JWT auth",
+            "Node.js client: pull() writes a fresh .env on demand",
+            "Web dashboard for managing team variables"
+          ],
+          tags: ["Node.js", "Express", "MongoDB", "JWT", "Crypto", "CLI"],
+          category: "Backend",
+          githubUrl: "https://github.com/tribytesvnit/envhub",
+          liveUrl: "https://envhub-plpv.onrender.com/",
+          statusBadge: "Hackathon project"
+        },
+        {
+          title: "Platen UPI",
+          note: "Client-side generator",
+          description: "Browser utility to generate clean, printable UPI payment counter cards and dynamic QR codes. No tracking, no backend in the middle, and vector QR output that's ready for laminated shop displays.",
+          highlights: [
+            "Runs entirely in the browser; nothing is uploaded",
+            "Vector QR output for sharp printing",
+            "Built around the UPI payment link spec"
+          ],
+          tags: ["JavaScript", "Canvas", "UPI Specs"],
+          category: "Web",
+          githubUrl: "https://github.com/djenil/platenupi",
+          liveUrl: "https://platenupi.byjenil.com",
+          statusBadge: "Live"
+        },
+        {
+          title: "Reset-NGC",
+          note: "Hardware / OS fix",
+          description: "Quick recovery script for recurring Windows Hello IR camera and NGC container lock-ups on ASUS ROG/TUF laptops after suspend cycles.",
+          highlights: [
+            "Resets the NGC container without a reboot",
+            "One script, no install"
+          ],
+          tags: ["PowerShell", "Batch", "Windows API"],
+          category: "Scripts",
+          githubUrl: "https://github.com/AgentHackerYT/Reset-NGC",
+          liveUrl: null,
+          statusBadge: "Script"
+        }
+      ],
+
+      certificates: [
+        {
+          title: "Uncharted Hackathon Participant",
+          issuer: "Nexus | SVNIT",
+          date: "2026",
+          description: "Participated in a 24-hour hackathon organised by Nexus at SVNIT.",
+          imgUrl: "./cert/uch-hack-part-26.png"
+        },
+        {
+          title: "MongoDB Workshop",
+          issuer: "Nexus | SVNIT",
+          date: "2026",
+          description: "Hands-on workshop on building an AI chatbot with MongoDB.",
+          imgUrl: "./cert/uch-mwork-part-26.png"
+        },
+        {
+          title: "Building AI Agents with MongoDB",
+          issuer: "MongoDB",
+          date: "2026",
+          description: "Verified MongoDB badge for building AI agents on top of MongoDB.",
+          imgUrl: "./cert/mongo-work-poc-26.png",
+          credentialUrl: "https://www.credly.com/badges/3547d5ef-dbbb-412d-8dd4-6fafcda1e910"
+        }
+      ],
+
+      skills: [
+        { category: "Languages",     items: ["C", "JavaScript", "Python", "SQL", "Bash"] },
+        { category: "Backend & Web", items: ["Node.js", "Express", "REST APIs", "discord.js"] },
+        { category: "Workflow",      items: ["Git", "Linux", "VS Code"] }
+      ],
+
+      timeline: [
+        { place: "Sardar Vallabhbhai National Institute of Technology (SVNIT), Surat", detail: "B.Tech in Computer Science and Engineering.", years: "2026 – 2030" },
+        { place: "International Indian School, Al Jubail", detail: "K–12 education.", years: "2011 – 2026" }
+      ]
+    };
+
+// ---------- helpers ----------
+const D = PORTFOLIO_DATA;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ext = 'target="_blank" rel="noopener noreferrer"';
+const icon = n => `<i data-lucide="${n}"></i>`;
+const icons = () => window.lucide && lucide.createIcons();
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let toastTimer;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200); }
+async function copy(text){
+  try{ await navigator.clipboard.writeText(text); toast('Copied ' + text); }
+  catch(_){
+    const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(_){}
+    ta.remove(); toast(ok ? 'Copied ' + text : text);
+  }
+}
+
+// ---------- static sections ----------
+function renderStatic(){
+  $('links').innerHTML = D.links.map(l=>`<a href="${l.url}" ${ext}>${icon(l.icon)}${l.label}</a>`).join('');
+  $('now-list').innerHTML = D.now.map(n=>`<li>${n}</li>`).join('');
+  $('gaming').innerHTML = D.gaming.map((g,i)=>{
+    const inner = `${icon(g.icon)}<span><b>${g.handle}</b><small>${g.platform}</small></span>${icon(g.url?'arrow-up-right':'copy')}`;
+    return g.url ? `<a class="gamer" href="${g.url}" ${ext}>${inner}</a>`
+                 : `<button class="gamer" data-copy="${i}" aria-label="Copy ${g.platform} handle ${g.handle}">${inner}</button>`;
+  }).join('');
+  $('gaming').addEventListener('click', e=>{ const b=e.target.closest('[data-copy]'); if(b) copy(D.gaming[b.dataset.copy].handle); });
+  const info = i=>`<div class="info">${icon(i.icon)}<h3>${i.title}</h3><p>${i.text}</p>${i.link?`<a href="${i.link}" ${ext}>${i.linkLabel||'open'}</a>`:''}</div>`;
+  $('experience-list').innerHTML = D.experience.map(info).join('');
+  $('interests').innerHTML = D.interests.map(info).join('');
+  $('certs').innerHTML = D.certificates.map((c,i)=>`<button class="cert" data-cert="${i}"><b>${c.title}</b><p>${c.description}</p><span class="meta"><span>${c.issuer}</span><span>${c.date}${c.credentialUrl?', verified':''}</span></span></button>`).join('');
+  $('skills').innerHTML = D.skills.map(s=>`<div class="skill"><b>${s.category}</b><div class="keys">${s.items.map(i=>`<span>${i}</span>`).join('')}</div></div>`).join('');
+  $('timeline').innerHTML = D.timeline.map(t=>`<li><b>${t.place}</b><p>${t.detail}</p><span class="meta">${t.years}</span></li>`).join('');
+  $('mailto').href = 'mailto:' + D.email;
+  $('copy-email').onclick = ()=>copy(D.email);
+}
+
+// ---------- projects + search ----------
+let filter='All', query='', projectFuse=null, repoFuse=null;
+function renderFilters(){
+  const cats=['All', ...new Set(D.projects.map(p=>p.category))];
+  $('filters').innerHTML = cats.map(c=>`<button data-cat="${c}" aria-pressed="${c===filter}">${c}</button>`).join('');
+}
+function renderProjects(){
+  let list = D.projects.filter(p=>filter==='All'||p.category===filter);
+  if(query){
+    if(window.Fuse){
+      projectFuse ||= new Fuse(D.projects,{keys:['title','note','description','tags','highlights','category'],threshold:.35,ignoreLocation:true});
+      const hits=new Set(projectFuse.search(query).map(r=>r.item)); list=list.filter(p=>hits.has(p));
+    } else list=list.filter(p=>(p.title+p.description+p.tags.join(' ')).toLowerCase().includes(query.toLowerCase()));
+  }
+  $('no-results').classList.toggle('hidden', list.length>0);
+  $('projects-list').innerHTML = list.map(p=>`
+    <article class="project" style="--i:${list.indexOf(p)}">
+      <div class="label">
+        <div><h3>${p.title}</h3><small>${p.note||''}</small></div><small>${p.statusBadge||''}</small>
+      </div>
+      <div class="body">
+        ${p.image?`<img src="${p.image}" alt="${p.title} screenshot" loading="lazy" onerror="this.remove()">`:''}
+        <p>${p.description}</p>
+        ${p.highlights?`<ul>${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>`:''}
+        <div class="pills">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+        <div class="plinks">
+          ${p.liveUrl?`<a class="btn solid" href="${p.liveUrl}" ${ext}>Open live site</a>`:''}
+          ${p.githubUrl?`<a class="btn" href="${p.githubUrl}" ${ext}>View code</a>`:''}
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+// ---------- GitHub repos ----------
+const LANG={JavaScript:'#f1e05a',TypeScript:'#3178c6',Python:'#4f8fd0',C:'#aaa','C++':'#f34b7d',Java:'#b07219',HTML:'#e34c26',CSS:'#a78bfa',Shell:'#89e051',PowerShell:'#5391fe',Batchfile:'#C1F12E',Go:'#00ADD8',Rust:'#dea584'};
+let repos=[], view=[], shown=0;
+const ago=iso=>{const d=(Date.now()-new Date(iso))/864e5; return d<1?'today':d<30?Math.floor(d)+'d ago':d<365?Math.floor(d/30)+'mo ago':Math.floor(d/365)+'y ago';};
+function showMore(){
+  const next=view.slice(shown,shown+6); shown+=next.length;
+  $('repos').insertAdjacentHTML('beforeend', next.map(r=>`
+    <a class="repo" href="${esc(r.html_url)}" ${ext}>
+      <div><div class="row"><b>${esc(r.name)}</b><span class="meta">${ago(r.pushed_at)}</span></div><p>${esc(r.description||'No description yet.')}</p></div>
+      <div class="row meta"><span>${r.language?`<span class="dot" style="background:${LANG[r.language]||'#888'}"></span>${esc(r.language)}`:''}${r.stargazers_count?` ★ ${r.stargazers_count}`:''}</span><span>${esc(r.owner.login)}</span></div>
+    </a>`).join(''));
+  $('gh-more').classList.toggle('hidden', shown>=view.length);
+}
+function filterRepos(){
+  if(!repos.length) return;
+  if(query && window.Fuse){
+    repoFuse ||= new Fuse(repos,{keys:['name','description','language','topics'],threshold:.35,ignoreLocation:true});
+    view=repoFuse.search(query).map(r=>r.item);
+  } else view=query?repos.filter(r=>(r.name+(r.description||'')).toLowerCase().includes(query.toLowerCase())):repos;
+  shown=0; $('repos').innerHTML='';
+  $('gh-meta').textContent = query?`Showing ${view.length} of ${repos.length} repos.`:`${repos.length} public repos.`;
+  if(window.ScrollTrigger) setTimeout(()=>ScrollTrigger.refresh(),100);
+  if(!view.length){ $('repos').innerHTML='<p class="empty">No repos match that search.</p>'; $('gh-more').classList.add('hidden'); return; }
+  showMore();
+}
+async function loadRepos(){
+  $('repos').innerHTML='<p class="empty">Loading repos…</p>';
+  try{
+    let all=null; try{ all=JSON.parse(sessionStorage.getItem('gh-repos-v1')); }catch(_){}
+    if(!all){
+      all=(await Promise.all(D.githubUsers.map(u=>fetch(`https://api.github.com/users/${u}/repos?per_page=100&sort=pushed`).then(r=>{if(!r.ok) throw Error(r.status); return r.json();})))).flat();
+      try{ sessionStorage.setItem('gh-repos-v1',JSON.stringify(all)); }catch(_){}
+    }
+    const featured=new Set(D.projects.map(p=>(p.githubUrl||'').toLowerCase())), hide=new Set(D.githubHide.map(n=>n.toLowerCase()));
+    repos=all.filter(r=>!r.fork&&!r.archived&&!featured.has(r.html_url.toLowerCase())&&!hide.has(r.name.toLowerCase())).sort((a,b)=>new Date(b.pushed_at)-new Date(a.pushed_at));
+    if(!repos.length){ $('repos').innerHTML='<p class="empty">No other public repos yet.</p>'; return; }
+    filterRepos();
+  }catch(_){
+    $('repos').innerHTML='<p class="empty">Couldn\'t load repos (GitHub rate limit or offline). See <a href="https://github.com/djenil?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/djenil</a>.</p>';
+  }
+}
+
+// ---------- motion (every part is optional: the page works if a library fails) ----------
+let lenis=null, stackTweens=[];
+function stackCards(){
+  if(!window.ScrollTrigger || calm) return;
+  stackTweens.forEach(a=>{a.scrollTrigger&&a.scrollTrigger.kill(); a.kill();}); stackTweens=[];
+  const cards=gsap.utils.toArray('.project');
+  if(matchMedia('(min-width:761px) and (min-height:760px)').matches)
+    cards.slice(0,-1).forEach((c,i)=>stackTweens.push(gsap.to(c,{scale:.94,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top 20%',scrub:true}})));
+  ScrollTrigger.refresh();
+}
+function motion(){
+  if(calm) return;
+  if(window.Lenis){
+    lenis=new Lenis({lerp:.1,anchors:{offset:-72}});
+    if(window.ScrollTrigger){ lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(s=>lenis.raf(s*1000)); gsap.ticker.lagSmoothing(0); }
+    else requestAnimationFrame(function raf(ms){ lenis.raf(ms); requestAnimationFrame(raf); });
+  }
+  if(!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.SplitType){
+    const name=new SplitType('h1',{types:'chars'});
+    gsap.from(name.chars,{yPercent:60,opacity:0,stagger:.035,duration:.9,ease:'power4.out'});
+    const words=new SplitType('.statement',{types:'words'});
+    gsap.fromTo(words.words,{opacity:.14},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.statement',start:'top 85%',end:'bottom 50%',scrub:true}});
+  }
+  gsap.to('.hero .wrap',{yPercent:-12,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  document.querySelectorAll('.band div').forEach((row,i)=>gsap.fromTo(row,{xPercent:i?-25:0},{xPercent:i?0:-25,ease:'none',scrollTrigger:{trigger:'.band',start:'top bottom',end:'bottom top',scrub:true}}));
+  gsap.utils.toArray('h2').forEach(h=>gsap.from(h,{y:50,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
+  ['#experience-list','#certs','#interests','#gaming','#skills'].forEach(s=>gsap.from(s+'>*',{y:40,opacity:0,stagger:.1,duration:.7,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:s,start:'top 88%'}}));
+  gsap.from('.rail',{scaleY:0,ease:'none',scrollTrigger:{trigger:'.timeline',start:'top 80%',end:'bottom 55%',scrub:true}});
+  stackCards();
+}
+// 3D point surface: drifts on its own, follows the pointer, and flattens as you scroll away
+function scene(){
+  if(!window.THREE) return;
+  const canvas=$('scene');
+  let renderer; try{ renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true}); }catch(_){ return; }
+  const cam=new THREE.PerspectiveCamera(50,1,.1,100), world=new THREE.Scene();
+  cam.position.set(0,5,13);
+  const nx=90,nz=55, pos=new Float32Array(nx*nz*3);
+  for(let x=0,k=0;x<nx;x++) for(let z=0;z<nz;z++,k+=3){ pos[k]=(x/nx-.5)*30; pos[k+2]=(z/nz-.5)*18; }
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0x2b47e0,size:.055,transparent:true,opacity:.55}));
+  pts.position.set(4,-2.2,0); world.add(pts);
+  let mx=0,my=0,visible=true;
+  addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; },{passive:true});
+  const draw=t=>{
+    const amp=Math.max(0,1-scrollY/innerHeight);
+    for(let k=0;k<pos.length;k+=3) pos[k+1]=(Math.sin(pos[k]*.45+t*.0007)+Math.cos(pos[k+2]*.6+t*.0009))*amp;
+    geo.attributes.position.needsUpdate=true;
+    cam.position.x+=(mx*3-cam.position.x)*.04; cam.position.y+=(5-my*2-cam.position.y)*.04; cam.lookAt(0,0,0);
+    renderer.render(world,cam);
+  };
+  const size=()=>{ const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); draw(0); };
+  size(); addEventListener('resize',size);
+  if(calm) return;
+  new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(canvas);
+  (function loop(t){ if(visible) draw(t||0); requestAnimationFrame(loop); })();
+}
+
+// ---------- dialogs ----------
+let lastFocus=null, openEl=null, cert=0;
+function openDialog(el){ lastFocus=document.activeElement; openEl=el; el.classList.remove('hidden'); document.body.style.overflow='hidden'; lenis&&lenis.stop(); }
+function closeDialog(){ if(!openEl) return; openEl.classList.add('hidden'); openEl=null; document.body.style.overflow=''; lenis&&lenis.start(); lastFocus&&lastFocus.focus(); }
+function showCert(i){
+  const n=D.certificates.length; cert=(i+n)%n; const c=D.certificates[cert], img=$('m-img'), fb=$('m-fallback');
+  img.classList.remove('hidden'); fb.classList.add('hidden');
+  img.onerror=()=>{img.classList.add('hidden'); fb.classList.remove('hidden');};
+  img.src=c.imgUrl; img.alt=c.title+' certificate';
+  $('m-title').textContent=c.title; $('m-desc').textContent=c.description; $('m-meta').textContent=`${c.issuer}, ${c.date}`;
+  $('m-count').textContent=`${cert+1} of ${n}`;
+  $('m-link').classList.toggle('hidden',!c.credentialUrl); if(c.credentialUrl) $('m-link').href=c.credentialUrl;
+}
+
+// ---------- wiring ----------
+function start(){
+  renderStatic(); renderFilters(); renderProjects(); loadRepos(); icons(); scene(); motion();
+  $('filters').onclick=e=>{ const b=e.target.closest('[data-cat]'); if(!b) return; filter=b.dataset.cat; renderFilters(); renderProjects(); stackCards(); $('filters').querySelector('[aria-pressed="true"]').focus(); };
+  let t; $('search').oninput=e=>{ clearTimeout(t); t=setTimeout(()=>{ query=e.target.value.trim(); renderProjects(); filterRepos(); stackCards(); },120); };
+  $('gh-more').onclick=showMore;
+  $('certs').onclick=e=>{ const b=e.target.closest('[data-cert]'); if(!b) return; openDialog($('cert-modal')); showCert(+b.dataset.cert); $('cert-modal').querySelector('[data-close]').focus(); };
+  $('m-prev').onclick=()=>showCert(cert-1); $('m-next').onclick=()=>showCert(cert+1);
+  document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o||e.target.closest('[data-close]')) closeDialog(); }));
+  document.addEventListener('keydown',e=>{
+    const typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+    if(openEl){
+      if(e.key==='Escape') closeDialog();
+      if(openEl===$('cert-modal')){ if(e.key==='ArrowRight') showCert(cert+1); if(e.key==='ArrowLeft') showCert(cert-1); }
+      if(e.key==='Tab'){
+        const f=[...openEl.querySelectorAll('button,a[href],input')].filter(el=>el.offsetParent!==null), first=f[0], last=f[f.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault(); last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault(); first.focus();}
+      }
+      return;
+    }
+    if(e.key==='/'&&!typing){ e.preventDefault(); $('search').focus(); }
+    if(e.key==='Escape'&&document.activeElement===$('search')){ $('search').value=''; query=''; renderProjects(); filterRepos(); stackCards(); $('search').blur(); }
+  });
+  const navs=[...document.querySelectorAll('nav a[href^="#"]')];
+  addEventListener('scroll',()=>{
+    const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    $('progress').style.transform=`scaleX(${max>0?h.scrollTop/max:0})`;
+    let cur=null; navs.forEach(a=>{ if($(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4) cur=a; });
+    navs.forEach(a=>a.toggleAttribute('aria-current',false)); cur&&cur.setAttribute('aria-current','true');
+  },{passive:true});
+}
+// deferred CDN scripts run before DOMContentLoaded
+document.addEventListener('DOMContentLoaded', start);
+</script>
+</body>
+</html>
